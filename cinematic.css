@@ -1,0 +1,326 @@
+
+/* ==========================================
+   VERSION 9 - CINEMATIC LILY GARDEN
+   File: cinematic.css
+========================================== */
+
+:root {
+    --v9-pink: #ff79b5;
+    --v9-light: #ffe4ef;
+    --v9-dark: #000000;
+}
+
+html {
+    background: #000;
+}
+
+body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   CINEMATIC OPENING
+========================================== */
+
+#v9-intro {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 9999;
+    pointer-events: none;
+    animation: v9Intro 1.8s ease forwards;
+}
+
+@keyframes v9Intro {
+    0% {
+        opacity: 1;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   BREATHING FLOWER GLOW
+========================================== */
+
+canvas.v9-cinematic-canvas {
+    animation: v9BreathingGlow 6s
+        ease-in-out infinite;
+}
+
+@keyframes v9BreathingGlow {
+    0%, 100% {
+        filter: brightness(1)
+                saturate(1);
+    }
+
+    50% {
+        filter: brightness(1.09)
+                saturate(1.05);
+    }
+}
+
+body.v9-paused canvas {
+    animation-play-state: paused;
+}
+
+/* ==========================================
+   CINEMATIC BACKGROUND LIGHT
+========================================== */
+
+#v9-ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        rgba(255, 35, 120, 0.035),
+        transparent 65%
+    );
+
+    opacity: 0;
+    animation: v9AmbientReveal
+        8s ease forwards;
+}
+
+@keyframes v9AmbientReveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   FLOATING CINEMATIC PARTICLES
+========================================== */
+
+#v9-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.v9-particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+
+    background: rgba(255, 155, 200, 0.8);
+
+    box-shadow:
+        0 0 5px #ff79b5,
+        0 0 12px rgba(255, 90, 150, 0.4);
+
+    opacity: 0;
+
+    animation-name: v9FloatParticle;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes v9FloatParticle {
+    0% {
+        transform: translate3d(0, 0, 0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: var(--particle-opacity);
+    }
+
+    75% {
+        opacity: var(--particle-opacity);
+    }
+
+    100% {
+        transform: translate3d(
+            var(--particle-drift),
+            -110vh,
+            0
+        );
+
+        opacity: 0;
+    }
+}
+
+body.v9-paused .v9-particle {
+    animation-play-state: paused;
+}
+
+/* ==========================================
+   CUSTOM MESSAGE REVEAL
+========================================== */
+
+.v9-message {
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+
+    overflow-wrap: anywhere;
+}
+
+.v9-message-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.v9-letter {
+    display: inline;
+    opacity: 0;
+
+    animation: v9LetterReveal
+        0.65s ease forwards;
+}
+
+@keyframes v9LetterReveal {
+    from {
+        opacity: 0;
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+body.v9-paused .v9-letter {
+    animation-play-state: paused;
+}
+
+.v9-message-complete {
+    animation: v9TextGlow
+        5s ease-in-out infinite;
+}
+
+@keyframes v9TextGlow {
+    0%, 100% {
+        text-shadow:
+            0 0 8px rgba(255, 120, 180, 0.2);
+    }
+
+    50% {
+        text-shadow:
+            0 0 12px rgba(255, 120, 180, 0.5),
+            0 0 24px rgba(255, 80, 150, 0.2);
+    }
+}
+
+/* ==========================================
+   PREMIUM BUTTON EFFECTS
+========================================== */
+
+button.v9-control {
+    transition:
+        opacity 0.7s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    touch-action: manipulation;
+}
+
+button.v9-control:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 12px rgba(255, 80, 150, 0.35);
+}
+
+button.v9-control:active {
+    transform: scale(0.96);
+}
+
+body.v9-idle button.v9-control {
+    opacity: 0.18;
+}
+
+body.v9-idle button.v9-control:hover,
+body.v9-idle button.v9-control:focus-visible {
+    opacity: 1;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .v9-message {
+        max-width: 92vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h1.v9-message {
+        font-size: clamp(
+            20px,
+            5.5vw,
+            32px
+        ) !important;
+    }
+
+    p.v9-message,
+    h2.v9-message {
+        font-size: clamp(
+            15px,
+            4.2vw,
+            23px
+        ) !important;
+    }
+
+    button.v9-control {
+        font-size: 11px !important;
+        padding: 9px 12px !important;
+        min-height: 40px;
+    }
+
+    .v9-controls-container {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        max-width: 95vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #v9-intro {
+        display: none;
+    }
+
+    #v9-particles {
+        display: none;
+    }
+
+    canvas.v9-cinematic-canvas,
+    .v9-message-complete {
+        animation: none;
+    }
+
+    .v9-letter {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* END OF VERSION 9 CSS */
